@@ -1,24 +1,27 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Вайбериз — HOMEGROUND RP</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>VIBERRIES — HOMEGROUND RP</title>
 
 <style>
+
 *{box-sizing:border-box}
 
 body{
     margin:0;
-    font:16px system-ui;
-    background:#f6f4f8;
-    color:#24202a;
+    font:15px system-ui;
+    background:#f5f2f8;
+    color:#292333;
 }
 
 header{
-    background:linear-gradient(110deg,#b51bb6,#6414a4);
+    background:linear-gradient(110deg,#662e98,#a22caa);
     color:white;
-    padding:24px;
+    padding:22px;
 }
 
 main,header>div{
@@ -26,24 +29,32 @@ main,header>div{
     margin:auto;
 }
 
-h1{margin:0;font-size:32px}
+h1{
+    margin:0;
+    font-size:32px;
+}
 
-input,select,button{
+button,input,select{
     font:inherit;
-    border:0;
+    border:1px solid #e7dfee;
     border-radius:10px;
-    padding:12px;
+    padding:11px;
+}
+
+button{
+    background:#762ca6;
+    color:white;
+    border:0;
+    cursor:pointer;
+}
+
+button:disabled{
+    opacity:.55;
+    cursor:not-allowed;
 }
 
 input,select{
     background:white;
-    border:1px solid #ddd;
-}
-
-button{
-    background:#9423b4;
-    color:white;
-    cursor:pointer;
 }
 
 header input{
@@ -51,7 +62,23 @@ header input{
     margin-top:16px;
 }
 
-main{padding:20px}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+main{padding:18px}
+
+.hero{
+    background:#eadcf4;
+    border-radius:16px;
+    padding:24px;
+}
+
+.hero h2{margin:0 0 8px}
 
 nav{
     display:flex;
@@ -62,64 +89,76 @@ nav{
 
 nav button{
     background:white;
-    color:#782098;
+    color:#62248a;
 }
 
 nav button.active{
-    background:#9423b4;
+    background:#762ca6;
     color:white;
 }
 
 .grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-    gap:16px;
+    grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+    gap:14px;
 }
 
 .item{
     background:white;
-    padding:14px;
-    border-radius:16px;
+    padding:13px;
+    border-radius:15px;
     display:flex;
     flex-direction:column;
-    gap:10px;
+    gap:8px;
 }
 
+.item button{margin-top:auto}
+
 .pic{
-    background:#f2edf7;
-    border-radius:12px;
+    height:130px;
+    border-radius:11px;
     display:grid;
     place-items:center;
+    background:#f1eaf6;
+    font-size:54px;
+}
+
+.pic img{
+    width:100%;
     height:130px;
-    font-size:64px;
+    object-fit:contain;
+    padding:7px;
 }
 
 .price{
-    font-size:23px;
+    font-size:22px;
     font-weight:800;
-    color:#8e20a7;
+    color:#762ca6;
 }
 
-.muted{color:#777;font-size:13px}
+.old{
+    color:#887b91;
+    text-decoration:line-through;
+    font-size:13px;
+}
 
-.top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    flex-wrap:wrap;
+.muted{
+    color:#73697d;
+    font-size:13px;
 }
 
 dialog{
     border:0;
-    border-radius:16px;
+    border-radius:15px;
     width:min(94vw,540px);
     max-height:85vh;
     overflow:auto;
-    padding:24px;
+    padding:20px;
 }
 
-dialog::backdrop{background:#0007}
+dialog::backdrop{
+    background:#0007;
+}
 
 .line{
     display:flex;
@@ -130,15 +169,9 @@ dialog::backdrop{background:#0007}
     padding:12px 0;
 }
 
-.line button{padding:6px 12px}
-
-.hero{
-    background:#ead9f6;
-    padding:24px;
-    border-radius:16px;
+.line button{
+    padding:7px 10px;
 }
-
-small{display:block;margin:12px 0}
 
 footer{
     padding:24px;
@@ -148,392 +181,904 @@ footer{
 
 @media(max-width:520px){
 
-    header{padding:16px}
-
-    main{padding:12px}
+    header,main{padding:12px}
 
     .grid{
         grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:10px;
+        gap:9px;
     }
 
-    .item{padding:10px}
-
-    .pic{height:105px;font-size:48px}
+    .pic,.pic img{height:105px}
 
     .hero{padding:16px}
 
-    .price{font-size:20px}
+    .price{font-size:19px}
 
-    nav{gap:5px}
+    nav button{
+        padding:8px;
+        font-size:13px;
+    }
 
-    nav button{padding:8px;font-size:13px}
-
-    .item button{padding:10px 4px;font-size:14px}
+    .item{padding:9px}
 }
+
 </style>
+
 </head>
 
 <body>
 
 <header>
-<div>
-    <div class="top">
-        <div>
-            <h1>viberries</h1>
-            <b>ВАЙБЕРИЗ</b> · HOMEGROUND RP
-        </div>
 
-        <button onclick="showCart()">
-            Корзина · <span id="count">0</span>
-        </button>
+<div>
+
+<div class="top">
+
+    <div>
+
+        <h1>viberries</h1>
+
+        HOMEGROUND RP · маркетплейс
+
     </div>
 
-    <input id="search"
-           placeholder="Найти товар"
-           oninput="render()">
+    <button id="cartBtn">
+
+        Корзина · <span id="count">0</span>
+
+    </button>
+
 </div>
+
+<input id="search"
+       placeholder="Найти товар">
+
+</div>
+
 </header>
+
 
 <main>
 
 <div class="hero">
+
     <h2>Всё для жизни в HOMEGROUND</h2>
-    Заказывайте товары с получением
-    в игровом пункте выдачи.
+
+    Товары для строительства, дома и города.
+
 </div>
+
 
 <nav id="cats"></nav>
 
+
 <div class="top">
+
     <h2>Каталог</h2>
 
-    <select id="sort" onchange="render()">
+    <select id="sort">
+
         <option value="0">По умолчанию</option>
+
         <option value="1">Сначала дешевле</option>
+
         <option value="2">Сначала дороже</option>
+
     </select>
+
 </div>
 
-<div class="grid" id="goods"></div>
 
-<noscript>
-    Для работы магазина включите JavaScript.
-</noscript>
+<div class="grid" id="goods">
 
-<small>
-    Демонстрационная версия. Заказы пока
-    сохраняются только в браузере.
-</small>
+    Загрузка каталога...
+
+</div>
+
+
+<p class="muted">
+
+    Демонстрационный магазин.
+    Заказы сохраняются в браузере.
+
+    Оплата и выдача в Minecraft пока не подключены.
+
+</p>
 
 </main>
 
+
 <footer>
+
     HOMEGROUND RP · VIBERRIES
+
 </footer>
+
 
 <dialog id="modal"></dialog>
 
+
 <script>
-
-const products = [
-
-    ['Кофе',150,'Напитки','☕','homegroundrp:coffee',1],
-
-    ['Бутылка воды',50,'Напитки','💧','homegroundrp:water_bottle',1],
-
-    ['Шоколад',250,'Продукты','🍫','create:bar_of_chocolate',1],
-
-    ['Алмазный блок',25000,'Строительство','💎','minecraft:diamond_block',1],
-    
-    ['Дубовые доски ×64',500,
-    'Строительство','🪵','minecraft:oak_planks',64],
-
-    ['Каменные кирпичи ×64',750,
-    'Строительство','🧱','minecraft:stone_bricks',64],
-
-    ['Стекло ×32',400,
-    'Строительство','🪟','minecraft:glass',32],
-
-    ['Белый бетон ×64',1000,
-    'Строительство','⬜','minecraft:white_concrete',64],
-
-    ['Алмазная кирка',15000,
-    'Инструменты','⛏️','minecraft:diamond_pickaxe',1],
-
-    ['Железная лопата',500,
-    'Инструменты','🛠️','minecraft:iron_shovel',1],
-
-    ['Хлеб ×16',200,
-    'Продукты','🍞','minecraft:bread',16],
-
-    ['Яблоки ×8',150,
-    'Продукты','🍎','minecraft:apple',8],
-
-    ['Морковь ×16',200,
-    'Продукты','🥕','minecraft:carrot',16],
-
-    ['Кровать',750,
-    'Для дома','🛏️','minecraft:white_bed',1],
-
-    ['Книжная полка',600,
-    'Для дома','📚','minecraft:bookshelf',1],
-
-    ['Фонарь ×4',300,
-    'Для дома','🏮','minecraft:lantern',4]
-
-];
-
-let cat = 'Все';
-
-function load(k,f){
-    try{
-        return JSON.parse(localStorage.getItem(k)) || f;
-    }catch(e){
-        return f;
-    }
-}
-
-function save(k,v){
-    try{
-        localStorage.setItem(k,JSON.stringify(v));
-    }catch(e){}
-}
-
-let cart = load('hgCart',{});
-
-const money = n => n.toLocaleString('ru-RU')+' ₽';
 
 const $ = id => document.getElementById(id);
 
-function render(){
+const money = n =>
+    n.toLocaleString('ru-RU') + ' ₽';
 
-    $('cats').innerHTML = [
-        'Все',
-        ...new Set(products.map(p=>p[2]))
-    ].map(c=>`
-        <button class="${c===cat?'active':''}"
-        onclick="cat='${c}';render()">
-            ${c}
-        </button>
-    `).join('');
 
-    let list = products.map((p,i)=>({p,i}))
+let products = [];
 
-    .filter(({p})=>
-        (cat==='Все'||p[2]===cat) &&
-        p[0].toLowerCase().includes(
-            $('search').value.toLowerCase()
-        )
+let cat = 'Все';
+
+let ready = false;
+
+
+// БЕЗОПАСНОЕ ОТОБРАЖЕНИЕ ТЕКСТА
+
+function esc(s){
+
+    return String(s ?? '').replace(
+
+        /[&<>"']/g,
+
+        c => ({
+
+            '&':'&amp;',
+
+            '<':'&lt;',
+
+            '>':'&gt;',
+
+            '"':'&quot;',
+
+            "'":'&#39;'
+
+        }[c])
+
     );
 
-    if($('sort').value!=='0'){
-        list.sort((a,b)=>
-            (a.p[1]-b.p[1])*
-            ($('sort').value==='1'?1:-1)
-        );
+}
+
+
+// СОХРАНЕНИЕ ДАННЫХ
+
+function load(k,f){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(k)
+        ) ?? f;
+
+    }catch(e){
+
+        return f;
+
     }
 
-    $('goods').innerHTML = list.map(({p,i})=>`
+}
+
+
+function save(k,v){
+
+    try{
+
+        localStorage.setItem(
+            k,JSON.stringify(v)
+        );
+
+        return true;
+
+    }catch(e){
+
+        return false;
+
+    }
+
+}
+
+
+let cart = load('hgCartStable',{});
+
+
+if(
+
+    !cart ||
+
+    Array.isArray(cart) ||
+
+    typeof cart !== 'object'
+
+){
+
+    cart = {};
+
+}
+
+
+const product = k =>
+
+    products.find(p=>p.key===k);
+
+
+// ПРОВЕРКА КОРЗИНЫ
+
+function clean(){
+
+    Object.keys(cart).forEach(k=>{
+
+        const p = product(k);
+
+        let n = Math.floor(Number(cart[k]));
+
+        if(
+
+            !p ||
+
+            !Number.isFinite(n) ||
+
+            n < 1 ||
+
+            p.stock < 1
+
+        ){
+
+            delete cart[k];
+
+        }else{
+
+            cart[k] = Math.min(
+                n,p.stock,99
+            );
+
+        }
+
+    });
+
+    save('hgCartStable',cart);
+
+}
+
+
+// ПРОВЕРКА ИЗОБРАЖЕНИЯ
+
+function img(s){
+
+    try{
+
+        return new URL(s).protocol==='https:';
+
+    }catch(e){
+
+        return false;
+
+    }
+
+}
+
+
+// ОТОБРАЖЕНИЕ КАТАЛОГА
+
+function render(){
+
+    if(!ready) return;
+
+
+    $('cats').innerHTML = [
+
+        'Все',
+
+        ...new Set(products.map(p=>p.category))
+
+    ].map(c=>`
+
+        <button
+
+        class="${c===cat?'active':''}"
+
+        data-cat="${esc(c)}">
+
+            ${esc(c)}
+
+        </button>
+
+    `).join('');
+
+
+    let a = products.filter(p=>
+
+        (cat==='Все'||p.category===cat)
+
+        &&
+
+        (p.name+' '+p.item)
+
+        .toLowerCase()
+
+        .includes(
+
+            $('search').value.toLowerCase()
+
+        )
+
+    );
+
+
+    if($('sort').value!=='0'){
+
+        a.sort((x,y)=>
+
+            (x.price-y.price)*
+
+            ($('sort').value==='1'?1:-1)
+
+        );
+
+    }
+
+
+    $('goods').innerHTML = a.map(p=>`
 
         <article class="item">
 
-            <div class="pic">${p[3]}</div>
+            <div class="pic">
 
-            <div class="price">${money(p[1])}</div>
+                ${img(p.image)
 
-            <b>${p[0]}</b>
+                    ? `<img src="${esc(p.image)}"
 
-            <span class="muted">${p[2]}</span>
+                       alt="${esc(p.name)}">`
 
-            <button onclick="add(${i},1)">
-                В корзину ${cart[i]?'('+cart[i]+')':''}
+                    : esc(p.icon||'📦')
+
+                }
+
+            </div>
+
+
+            <div class="price">
+
+                ${money(p.price)}
+
+                ${p.oldPrice>p.price
+
+                    ? `<span class="old">
+
+                        ${money(p.oldPrice)}
+
+                       </span>`
+
+                    : ''
+
+                }
+
+            </div>
+
+
+            <b>${esc(p.name)}</b>
+
+
+            <span class="muted">
+
+                ${esc(p.category)}
+
+                · ${p.count} шт.
+
+            </span>
+
+
+            <span class="muted">
+
+                ${p.stock
+
+                    ? 'В наличии: '+p.stock
+
+                    : 'Нет в наличии'
+
+                }
+
+            </span>
+
+
+            <button
+
+                data-add="${esc(p.key)}"
+
+                ${p.stock>0?'':'disabled'}>
+
+                ${p.stock>0
+
+                    ? 'В корзину'+
+
+                    (cart[p.key]
+
+                        ? ' ('+cart[p.key]+')'
+
+                        : ''
+
+                    )
+
+                    : 'Нет в наличии'
+
+                }
+
             </button>
 
         </article>
 
     `).join('') || 'Товары не найдены';
 
+
     $('count').textContent =
-        Object.values(cart).reduce((a,b)=>a+b,0);
+
+        Object.values(cart)
+
+        .reduce((a,b)=>a+b,0);
+
 }
 
-function add(i,n){
 
-    cart[i] = Math.max(
+// ДОБАВЛЕНИЕ ТОВАРА
+
+function add(k,n){
+
+    const p = product(k);
+
+    if(!p) return;
+
+
+    cart[k] = Math.max(
+
         0,
-        Math.min(99,(cart[i]||0)+n)
+
+        Math.min(
+
+            p.stock,
+
+            99,
+
+            (cart[k]||0)+n
+
+        )
+
     );
 
-    if(!cart[i]) delete cart[i];
 
-    save('hgCart',cart);
+    if(!cart[k]) delete cart[k];
+
+
+    save('hgCartStable',cart);
 
     render();
 
-    if($('modal').open) showCart();
+
+    if($('modal').open){
+
+        showCart();
+
+    }
+
 }
 
+
+// СТОИМОСТЬ КОРЗИНЫ
+
 function total(){
+
     return Object.entries(cart).reduce(
-        (s,[i,n])=>s+products[i][1]*n,0
+
+        (s,[k,n])=>
+
+            s+(product(k)?.price||0)*n,
+
+        0
+
     );
+
 }
+
+
+let nick = '';
+
+
+// МЕНЮ КОРЗИНЫ
 
 function showCart(){
 
-    let m = $('modal');
+    if(!ready) return;
+
+
+    const previous = $('nick');
+
+    if(previous) nick = previous.value;
+
+
+    const m = $('modal');
+
 
     m.innerHTML = `
 
         <div class="top">
+
             <h2>Корзина</h2>
-            <button onclick="document.getElementById('modal').close()">
+
+            <button data-action="close">
+
                 ✕
+
             </button>
-        </div>
-
-        ${Object.entries(cart).map(([i,n])=>`
-
-        <div class="line">
-
-            <div>
-                ${products[i][0]}
-                <br>
-                <b>${money(products[i][1]*n)}</b>
-            </div>
-
-            <div>
-                <button onclick="add(${i},-1)">−</button>
-                ${n}
-                <button onclick="add(${i},1)">+</button>
-            </div>
 
         </div>
 
-        `).join('')}
+
+        ${Object.entries(cart).map(([k,n])=>{
+
+            const p = product(k);
+
+            return `
+
+                <div class="line">
+
+                    <div>
+
+                        ${esc(p.name)}
+
+                        <br>
+
+                        <b>${money(p.price*n)}</b>
+
+                    </div>
+
+                    <div>
+
+                        <button data-minus="${esc(k)}">
+
+                            −
+
+                        </button>
+
+                        ${n}
+
+                        <button data-plus="${esc(k)}">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join('')}
+
 
         <h3>Итого: ${money(total())}</h3>
 
+
         ${total()?`
 
-            <form onsubmit="checkout(event)">
+            <form id="checkout">
 
                 <label>
+
                     Игровой ник
+
                     <br>
+
                     <input id="nick"
+
                         required
+
                         pattern="[A-Za-z0-9_]{3,16}"
-                        placeholder="Ваш ник">
+
+                        value="${esc(nick)}">
+
                 </label>
 
+
                 <p>
-                    Получение: пункт выдачи HOMEGROUND
+
+                    Получение:
+
+                    пункт выдачи HOMEGROUND
+
                 </p>
 
-                <button>Оформить тестовый заказ</button>
+
+                <button>
+
+                    Оформить тестовый заказ
+
+                </button>
 
             </form>
 
         `:'Корзина пуста'}
 
+
         <p>
-            <button onclick="historyOrders()">
+
+            <button data-action="orders">
+
                 Мои заказы
+
             </button>
+
         </p>
 
     `;
 
+
     if(!m.open) m.showModal();
+
 }
 
-function checkout(e){
 
-    e.preventDefault();
-
-    if(!total()) return;
-
-    let orders = load('hgOrders',[]);
-
-    let o = {
-
-        id:'HG-'+Date.now(),
-
-        nick:$('nick').value,
-
-        total:total(),
-
-        items:Object.entries(cart).map(([i,n])=>({
-
-            id:products[i][4],
-
-            count:products[i][5]*n,
-
-            name:products[i][0]
-
-        }))
-    };
-
-    orders.push(o);
-
-    save('hgOrders',orders);
-
-    cart = {};
-
-    save('hgCart',{});
-
-    render();
-
-    historyOrders();
-}
+// ИСТОРИЯ ЗАКАЗОВ
 
 function historyOrders(){
 
-    let orders = load('hgOrders',[]);
+    const a = load('hgOrders',[]);
 
-    let m = $('modal');
+    const m = $('modal');
 
-    m.innerHTML = `
 
-        <h2>Мои тестовые заказы</h2>
+    m.innerHTML =
 
-        ${orders.map(o=>`
+        '<h2>Мои тестовые заказы</h2>'
+
+        +
+
+        a.map(o=>`
 
             <div class="line">
 
                 <div>
-                    <b>${o.id}</b>
+
+                    <b>${esc(o.id)}</b>
+
                     <br>
-                    ${o.items.map(i=>i.name).join(', ')}
+
+                    ${(o.items||[])
+
+                    .map(i=>esc(i.name))
+
+                    .join(', ')}
+
                     <br>
-                    Локальный черновик
+
+                    <span class="muted">
+
+                        Локальный черновик
+
+                    </span>
+
                 </div>
 
-                ${money(o.total)}
+                ${money(Number(o.total)||0)}
 
             </div>
 
-        `).join('')}
+        `).join('')
 
-        <p>
-            Заказы пока не отправляются в Minecraft.
-            Оплата не списывается.
-        </p>
+        +
 
-        <button onclick="showCart()">Назад</button>
+        '<p>Оплата не списывается. ' +
 
-        <button onclick="document.getElementById('modal').close()">
-            Закрыть
-        </button>
+        'Заказы не отправлены в Minecraft.</p>'
 
-    `;
+
+        +
+
+        '<button data-action="cart">Назад</button> '
+
+        +
+
+        '<button data-action="close">Закрыть</button>';
+
 
     if(!m.open) m.showModal();
+
 }
 
-render();
+
+// КНОПКИ САЙТА
+
+$('cats').onclick = e => {
+
+    const b = e.target.closest('[data-cat]');
+
+    if(b){
+
+        cat = b.dataset.cat;
+
+        render();
+
+    }
+
+};
+
+
+$('goods').onclick = e => {
+
+    const b = e.target.closest('[data-add]');
+
+    if(b) add(b.dataset.add,1);
+
+};
+
+
+$('search').oninput = render;
+
+$('sort').onchange = render;
+
+$('cartBtn').onclick = showCart;
+
+
+// КНОПКИ КОРЗИНЫ
+
+$('modal').onclick = e => {
+
+    const b = e.target.closest('button');
+
+    if(!b) return;
+
+
+    if(b.dataset.minus){
+
+        add(b.dataset.minus,-1);
+
+    }
+
+
+    if(b.dataset.plus){
+
+        add(b.dataset.plus,1);
+
+    }
+
+
+    if(b.dataset.action==='cart'){
+
+        showCart();
+
+    }
+
+
+    if(b.dataset.action==='orders'){
+
+        historyOrders();
+
+    }
+
+
+    if(b.dataset.action==='close'){
+
+        $('modal').close();
+
+    }
+
+};
+
+
+// ОФОРМЛЕНИЕ ТЕСТОВОГО ЗАКАЗА
+
+$('modal').onsubmit = e => {
+
+    if(e.target.id!=='checkout') return;
+
+    e.preventDefault();
+
+
+    if(!total()) return;
+
+
+    nick = $('nick').value;
+
+
+    const a = load('hgOrders',[]);
+
+
+    a.push({
+
+        id:'HG-'+Date.now(),
+
+        nick:nick,
+
+        total:total(),
+
+        items:Object.entries(cart).map(([k,n])=>({
+
+            id:product(k).item,
+
+            count:product(k).count*n,
+
+            name:product(k).name
+
+        }))
+
+    });
+
+
+    if(!save('hgOrders',a)){
+
+        alert(
+            'Не удалось сохранить заказ в браузере.'
+        );
+
+        return;
+
+    }
+
+
+    cart = {};
+
+
+    save('hgCartStable',cart);
+
+
+    render();
+
+
+    historyOrders();
+
+};
+
+
+// ЗАГРУЗКА ТОВАРОВ ИЗ БАЗЫ
+
+fetch('products.json',{
+
+    cache:'no-store'
+
+})
+
+.then(r=>{
+
+    if(!r.ok){
+
+        throw Error('HTTP '+r.status);
+
+    }
+
+    return r.json();
+
+})
+
+.then(a=>{
+
+    if(
+
+        !Array.isArray(a) ||
+
+        new Set(a.map(p=>p.key)).size!==a.length
+
+    ){
+
+        throw Error('Некорректный каталог');
+
+    }
+
+
+    products = a;
+
+    ready = true;
+
+    clean();
+
+    render();
+
+})
+
+.catch(e=>{
+
+    $('goods').textContent =
+
+        'Не удалось загрузить каталог: '+e.message;
+
+});
 
 </script>
 
