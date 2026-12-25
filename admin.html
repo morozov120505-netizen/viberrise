@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>VIBERRIES ADMIN</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#f5f2f8;
+    color:#292333;
+    font:15px system-ui;
+}
+
+header{
+    background:#5b2485;
+    color:white;
+    padding:22px;
+}
+
+header div,main{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{margin:0;font-size:26px}
+
+header a{color:white}
+
+main{padding:18px}
+
+.layout{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:18px;
+}
+
+.panel{
+    padding:20px;
+    background:white;
+    border:1px solid #e8dfef;
+    border-radius:15px;
+    margin-bottom:16px;
+}
+
+label{
+    display:block;
+    font-weight:600;
+    margin:12px 0 5px;
+}
+
+input,textarea,button{
+    font:inherit;
+    border:1px solid #dcd5e5;
+    border-radius:9px;
+    padding:10px;
+    width:100%;
+}
+
+button{
+    background:#762ca6;
+    color:white;
+    border:0;
+    cursor:pointer;
+    font-weight:600;
+}
+
+button.secondary{
+    background:#eee6f4;
+    color:#592078;
+}
+
+button.danger{
+    background:#fce7eb;
+    color:#ad2947;
+}
+
+button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.row{
+    display:flex;
+    gap:9px;
+    align-items:center;
+    margin-top:12px;
+}
+
+.row>*{flex:1}
+
+.list{
+    max-height:660px;
+    overflow:auto;
+}
+
+.entry{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+.entry b{display:block}
+
+.entry .info{
+    flex:1;
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+.entry button{width:auto}
+
+.muted{
+    color:#746a80;
+    font-size:13px;
+}
+
+.pic{
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    background:#f4eef8;
+    border-radius:9px;
+    font-size:23px;
+    flex-shrink:0;
+}
+
+.pic img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+textarea{
+    min-height:145px;
+    font:12px monospace;
+}
+
+a{color:#7024a2}
+
+#status{
+    min-height:23px;
+    color:#653293;
+}
+
+h2{
+    font-size:19px;
+    margin:0 0 14px;
+}
+
+@media(max-width:750px){
+    .layout{grid-template-columns:1fr}
+    .entry{flex-wrap:wrap}
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div>
+    <h1>VIBERRIES ADMIN</h1>
+    <a href="index.html">Открыть магазин</a>
+</div>
+</header>
+
+<main>
+
+<p id="status">Загрузка каталога...</p>
+
+<div class="layout">
+
+<section>
+
+<div class="panel">
+
+<h2 id="formTitle">Добавить товар</h2>
+
+<form id="editor">
+
+<label>Название товара</label>
+
+<input id="name"
+       required
+       maxlength="100"
+       placeholder="Кофе">
+
+<label>ID предмета Minecraft</label>
+
+<input id="item"
+       required
+       placeholder="homegroundrp:coffee">
+
+<div class="row">
+
+    <div>
+
+        <label>Цена, ₽</label>
+
+        <input id="price"
+               type="number"
+               min="1"
+               max="1000000000"
+               required>
+
+    </div>
+
+    <div>
+
+        <label>Штук в комплекте</label>
+
+        <input id="count"
+               type="number"
+               min="1"
+               max="4096"
+               value="1"
+               required>
+
+    </div>
+
+</div>
+
+<label>Категория</label>
+
+<input id="category"
+       required
+       maxlength="60"
+       list="categories"
+       placeholder="Напитки">
+
+<datalist id="categories"></datalist>
+
+<div class="row">
+
+    <div>
+
+        <label>Остаток комплектов</label>
+
+        <input id="stock"
+               type="number"
+               min="0"
+               max="1000000"
+               value="100"
+               required>
+
+    </div>
+
+    <div>
+
+        <label>Старая цена (0 — нет скидки)</label>
+
+        <input id="oldPrice"
+               type="number"
+               min="0"
+               max="1000000000"
+               value="0"
+               required>
+
+    </div>
+
+</div>
+
+<label>Ссылка на изображение</label>
+
+<input id="image"
+       type="url"
+       placeholder="https://...">
+
+<label>Значок без картинки</label>
+
+<input id="icon"
+       maxlength="12"
+       value="📦">
+
+<div class="row">
+
+    <button id="submit" disabled>
+        Сохранить товар
+    </button>
+
+    <button type="button"
+            class="secondary"
+            id="reset">
+        Очистить
+    </button>
+
+</div>
+
+</form>
+
+</div>
+
+<div class="panel">
+
+<h2>Публикация каталога</h2>
+
+<p class="muted">
+    Скопируйте JSON и замените содержимое
+    products.json в GitHub.
+</p>
+
+<textarea id="output" readonly></textarea>
+
+<div class="row">
+
+    <button id="copy" disabled>
+        Копировать JSON
+    </button>
+
+    <button class="secondary"
+            id="download"
+            disabled>
+        Скачать JSON
+    </button>
+
+</div>
+
+<p>
+
+<a href="https://github.com/morozov120505-netizen/viberrise/edit/main/products.json"
+   target="_blank"
+   rel="noopener">
+
+    Открыть редактор каталога на GitHub
+
+</a>
+
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="panel">
+
+<h2>
+    Товары
+    <span class="muted" id="size"></span>
+</h2>
+
+<input id="search"
+       placeholder="Поиск по названию или ID">
+
+<div id="list" class="list"></div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let products = [];
+let editing = null;
+let ready = false;
+
+const fields = [
+    'name',
+    'item',
+    'price',
+    'count',
+    'category',
+    'stock',
+    'oldPrice',
+    'image',
+    'icon'
+];
+
+
+function esc(s){
+
+    return String(s ?? '').replace(
+        /[&<>"']/g,
+
+        c => ({
+            '&':'&amp;',
+            '<':'&lt;',
+            '>':'&gt;',
+            '"':'&quot;',
+            "'":'&#39;'
+        }[c])
+    );
+}
+
+
+function validImage(s){
+
+    try{
+        return new URL(s).protocol === 'https:';
+    }catch(e){
+        return false;
+    }
+}
+
+
+function status(s){
+
+    $('status').textContent = s;
+}
+
+
+function reset(){
+
+    editing = null;
+
+    $('editor').reset();
+
+    $('formTitle').textContent = 'Добавить товар';
+}
+
+
+// ОТОБРАЖЕНИЕ ТОВАРОВ
+
+function render(){
+
+    const q = $('search').value.toLowerCase();
+
+    $('size').textContent =
+        '(' + products.length + ')';
+
+    $('list').innerHTML = products
+
+    .filter(p => (
+        p.name + ' ' + p.item + ' ' + p.category
+    ).toLowerCase().includes(q))
+
+    .map(p => `
+
+        <div class="entry">
+
+            <div class="pic">
+
+                ${validImage(p.image)
+
+                    ? `<img src="${esc(p.image)}" alt="">`
+
+                    : esc(p.icon || '📦')
+
+                }
+
+            </div>
+
+            <div class="info">
+
+                <b>${esc(p.name)}</b>
+
+                <span class="muted">
+
+                    ${esc(p.item)}
+
+                    <br>
+
+                    ${p.price.toLocaleString('ru-RU')} ₽
+
+                    · В наличии: ${p.stock}
+
+                </span>
+
+            </div>
+
+            <button class="secondary"
+                    data-edit="${esc(p.key)}">
+
+                Изменить
+
+            </button>
+
+            <button class="danger"
+                    data-delete="${esc(p.key)}">
+
+                Удалить
+
+            </button>
+
+        </div>
+
+    `).join('') || 'Нет товаров';
+
+
+    $('categories').innerHTML =
+
+        [...new Set(products.map(p => p.category))]
+
+        .map(c => `<option value="${esc(c)}">`)
+
+        .join('');
+
+
+    $('output').value =
+        JSON.stringify(products,null,2);
+}
+
+
+// СОХРАНЕНИЕ ТОВАРА
+
+$('editor').addEventListener('submit',e=>{
+
+    e.preventDefault();
+
+    if(!ready) return;
+
+    const p = {
+
+        key: editing ||
+            ('p-' + crypto.randomUUID())
+
+    };
+
+    fields.forEach(
+        f => p[f] = $(f).value.trim()
+    );
+
+    ['price','count','stock','oldPrice']
+
+    .forEach(
+        f => p[f] = Number(p[f])
+    );
+
+    if(
+
+        !p.name ||
+
+        !p.category ||
+
+        !/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(p.item) ||
+
+        [p.price,p.count,p.stock,p.oldPrice]
+            .some(n => !Number.isSafeInteger(n)) ||
+
+        p.price < 1 ||
+
+        p.count < 1 ||
+
+        p.stock < 0 ||
+
+        p.oldPrice < 0 ||
+
+        (p.oldPrice && p.oldPrice <= p.price) ||
+
+        (p.image && !validImage(p.image))
+
+    ){
+
+        status(
+            'Проверь поля товара, ID, цену и ссылку.'
+        );
+
+        return;
+    }
+
+
+    if(editing){
+
+        products[
+            products.findIndex(x=>x.key===editing)
+        ] = p;
+
+    }else{
+
+        products.push(p);
+
+    }
+
+    reset();
+
+    render();
+
+    status(
+        'Товар сохранён в черновике. ' +
+        'Для публикации скопируй JSON в GitHub.'
+    );
+
+});
+
+
+// РЕДАКТИРОВАНИЕ И УДАЛЕНИЕ
+
+$('list').onclick = e => {
+
+    const edit = e.target.closest('[data-edit]');
+
+    const del = e.target.closest('[data-delete]');
+
+
+    if(edit){
+
+        const p = products.find(
+            x => x.key === edit.dataset.edit
+        );
+
+        if(!p) return;
+
+        editing = p.key;
+
+        fields.forEach(
+            f => $(f).value = p[f] ?? ''
+        );
+
+        $('formTitle').textContent =
+            'Редактирование товара';
+
+        $('name').focus();
+
+    }else if(del){
+
+        const p = products.find(
+            x => x.key === del.dataset.delete
+        );
+
+        if(p && confirm('Удалить '+p.name+'?')){
+
+            products = products.filter(
+                x => x.key !== p.key
+            );
+
+            if(editing === p.key) reset();
+
+            render();
+
+            status(
+                'Товар удалён. Опубликуй новый JSON.'
+            );
+
+        }
+
+    }
+
+};
+
+
+$('reset').onclick = reset;
+
+$('search').oninput = render;
+
+
+// КОПИРОВАНИЕ КАТАЛОГА
+
+$('copy').onclick = async () => {
+
+    try{
+
+        await navigator.clipboard.writeText(
+            $('output').value
+        );
+
+        status(
+            'JSON скопирован. Вставь его в GitHub.'
+        );
+
+    }catch(e){
+
+        $('output').focus();
+
+        $('output').select();
+
+        status(
+            'Выделен весь JSON. Нажми Ctrl+C.'
+        );
+
+    }
+
+};
+
+
+// СКАЧИВАНИЕ КАТАЛОГА
+
+$('download').onclick = () => {
+
+    const u = URL.createObjectURL(
+
+        new Blob(
+            [$('output').value],
+            {type:'application/json'}
+        )
+
+    );
+
+    const a = document.createElement('a');
+
+    a.href = u;
+
+    a.download = 'products.json';
+
+    a.click();
+
+    setTimeout(
+        ()=>URL.revokeObjectURL(u),
+        1000
+    );
+
+};
+
+
+// ЗАГРУЗКА КАТАЛОГА
+
+fetch('products.json',{
+    cache:'no-store'
+})
+
+.then(r=>{
+
+    if(!r.ok){
+
+        throw Error('HTTP '+r.status);
+
+    }
+
+    return r.json();
+
+})
+
+.then(a=>{
+
+    if(
+
+        !Array.isArray(a) ||
+
+        new Set(a.map(p=>p.key)).size !== a.length
+
+    ){
+
+        throw Error('Некорректный каталог');
+
+    }
+
+    products = a;
+
+    ready = true;
+
+    ['submit','copy','download'].forEach(
+
+        id => $(id).disabled = false
+
+    );
+
+    render();
+
+    status(
+        'Каталог загружен. ' +
+        'Изменения публикуются через GitHub.'
+    );
+
+})
+
+.catch(e=>status(
+
+    'Не удалось загрузить products.json: '+e.message
+
+));
+
+</script>
+
+</body>
+</html>
