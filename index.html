@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вайбериз — HOMEGROUND RP</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font:16px system-ui;
+    background:#f6f4f8;
+    color:#24202a;
+}
+
+header{
+    background:linear-gradient(110deg,#b51bb6,#6414a4);
+    color:white;
+    padding:24px;
+}
+
+main,header>div{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{margin:0;font-size:32px}
+
+input,select,button{
+    font:inherit;
+    border:0;
+    border-radius:10px;
+    padding:12px;
+}
+
+input,select{
+    background:white;
+    border:1px solid #ddd;
+}
+
+button{
+    background:#9423b4;
+    color:white;
+    cursor:pointer;
+}
+
+header input{
+    width:min(100%,650px);
+    margin-top:16px;
+}
+
+main{padding:20px}
+
+nav{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+
+nav button{
+    background:white;
+    color:#782098;
+}
+
+nav button.active{
+    background:#9423b4;
+    color:white;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:16px;
+}
+
+.item{
+    background:white;
+    padding:14px;
+    border-radius:16px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.pic{
+    background:#f2edf7;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    height:130px;
+    font-size:64px;
+}
+
+.price{
+    font-size:23px;
+    font-weight:800;
+    color:#8e20a7;
+}
+
+.muted{color:#777;font-size:13px}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+dialog{
+    border:0;
+    border-radius:16px;
+    width:min(94vw,540px);
+    max-height:85vh;
+    overflow:auto;
+    padding:24px;
+}
+
+dialog::backdrop{background:#0007}
+
+.line{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    border-bottom:1px solid #eee;
+    padding:12px 0;
+}
+
+.line button{padding:6px 12px}
+
+.hero{
+    background:#ead9f6;
+    padding:24px;
+    border-radius:16px;
+}
+
+small{display:block;margin:12px 0}
+
+footer{
+    padding:24px;
+    text-align:center;
+    color:#777;
+}
+
+@media(max-width:520px){
+
+    header{padding:16px}
+
+    main{padding:12px}
+
+    .grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    .item{padding:10px}
+
+    .pic{height:105px;font-size:48px}
+
+    .hero{padding:16px}
+
+    .price{font-size:20px}
+
+    nav{gap:5px}
+
+    nav button{padding:8px;font-size:13px}
+
+    .item button{padding:10px 4px;font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+    <div class="top">
+        <div>
+            <h1>viberries</h1>
+            <b>ВАЙБЕРИЗ</b> · HOMEGROUND RP
+        </div>
+
+        <button onclick="showCart()">
+            Корзина · <span id="count">0</span>
+        </button>
+    </div>
+
+    <input id="search"
+           placeholder="Найти товар"
+           oninput="render()">
+</div>
+</header>
+
+<main>
+
+<div class="hero">
+    <h2>Всё для жизни в HOMEGROUND</h2>
+    Заказывайте товары с получением
+    в игровом пункте выдачи.
+</div>
+
+<nav id="cats"></nav>
+
+<div class="top">
+    <h2>Каталог</h2>
+
+    <select id="sort" onchange="render()">
+        <option value="0">По умолчанию</option>
+        <option value="1">Сначала дешевле</option>
+        <option value="2">Сначала дороже</option>
+    </select>
+</div>
+
+<div class="grid" id="goods"></div>
+
+<noscript>
+    Для работы магазина включите JavaScript.
+</noscript>
+
+<small>
+    Демонстрационная версия. Заказы пока
+    сохраняются только в браузере.
+</small>
+
+</main>
+
+<footer>
+    HOMEGROUND RP · VIBERRIES
+</footer>
+
+<dialog id="modal"></dialog>
+
+<script>
+
+const products = [
+
+    ['Дубовые доски ×64',500,
+    'Строительство','🪵','minecraft:oak_planks',64],
+
+    ['Каменные кирпичи ×64',750,
+    'Строительство','🧱','minecraft:stone_bricks',64],
+
+    ['Стекло ×32',400,
+    'Строительство','🪟','minecraft:glass',32],
+
+    ['Белый бетон ×64',1000,
+    'Строительство','⬜','minecraft:white_concrete',64],
+
+    ['Алмазная кирка',15000,
+    'Инструменты','⛏️','minecraft:diamond_pickaxe',1],
+
+    ['Железная лопата',500,
+    'Инструменты','🛠️','minecraft:iron_shovel',1],
+
+    ['Хлеб ×16',200,
+    'Продукты','🍞','minecraft:bread',16],
+
+    ['Яблоки ×8',150,
+    'Продукты','🍎','minecraft:apple',8],
+
+    ['Морковь ×16',200,
+    'Продукты','🥕','minecraft:carrot',16],
+
+    ['Кровать',750,
+    'Для дома','🛏️','minecraft:white_bed',1],
+
+    ['Книжная полка',600,
+    'Для дома','📚','minecraft:bookshelf',1],
+
+    ['Фонарь ×4',300,
+    'Для дома','🏮','minecraft:lantern',4]
+
+];
+
+let cat = 'Все';
+
+function load(k,f){
+    try{
+        return JSON.parse(localStorage.getItem(k)) || f;
+    }catch(e){
+        return f;
+    }
+}
+
+function save(k,v){
+    try{
+        localStorage.setItem(k,JSON.stringify(v));
+    }catch(e){}
+}
+
+let cart = load('hgCart',{});
+
+const money = n => n.toLocaleString('ru-RU')+' ₽';
+
+const $ = id => document.getElementById(id);
+
+function render(){
+
+    $('cats').innerHTML = [
+        'Все',
+        ...new Set(products.map(p=>p[2]))
+    ].map(c=>`
+        <button class="${c===cat?'active':''}"
+        onclick="cat='${c}';render()">
+            ${c}
+        </button>
+    `).join('');
+
+    let list = products.map((p,i)=>({p,i}))
+
+    .filter(({p})=>
+        (cat==='Все'||p[2]===cat) &&
+        p[0].toLowerCase().includes(
+            $('search').value.toLowerCase()
+        )
+    );
+
+    if($('sort').value!=='0'){
+        list.sort((a,b)=>
+            (a.p[1]-b.p[1])*
+            ($('sort').value==='1'?1:-1)
+        );
+    }
+
+    $('goods').innerHTML = list.map(({p,i})=>`
+
+        <article class="item">
+
+            <div class="pic">${p[3]}</div>
+
+            <div class="price">${money(p[1])}</div>
+
+            <b>${p[0]}</b>
+
+            <span class="muted">${p[2]}</span>
+
+            <button onclick="add(${i},1)">
+                В корзину ${cart[i]?'('+cart[i]+')':''}
+            </button>
+
+        </article>
+
+    `).join('') || 'Товары не найдены';
+
+    $('count').textContent =
+        Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+function add(i,n){
+
+    cart[i] = Math.max(
+        0,
+        Math.min(99,(cart[i]||0)+n)
+    );
+
+    if(!cart[i]) delete cart[i];
+
+    save('hgCart',cart);
+
+    render();
+
+    if($('modal').open) showCart();
+}
+
+function total(){
+    return Object.entries(cart).reduce(
+        (s,[i,n])=>s+products[i][1]*n,0
+    );
+}
+
+function showCart(){
+
+    let m = $('modal');
+
+    m.innerHTML = `
+
+        <div class="top">
+            <h2>Корзина</h2>
+            <button onclick="document.getElementById('modal').close()">
+                ✕
+            </button>
+        </div>
+
+        ${Object.entries(cart).map(([i,n])=>`
+
+        <div class="line">
+
+            <div>
+                ${products[i][0]}
+                <br>
+                <b>${money(products[i][1]*n)}</b>
+            </div>
+
+            <div>
+                <button onclick="add(${i},-1)">−</button>
+                ${n}
+                <button onclick="add(${i},1)">+</button>
+            </div>
+
+        </div>
+
+        `).join('')}
+
+        <h3>Итого: ${money(total())}</h3>
+
+        ${total()?`
+
+            <form onsubmit="checkout(event)">
+
+                <label>
+                    Игровой ник
+                    <br>
+                    <input id="nick"
+                        required
+                        pattern="[A-Za-z0-9_]{3,16}"
+                        placeholder="Ваш ник">
+                </label>
+
+                <p>
+                    Получение: пункт выдачи HOMEGROUND
+                </p>
+
+                <button>Оформить тестовый заказ</button>
+
+            </form>
+
+        `:'Корзина пуста'}
+
+        <p>
+            <button onclick="historyOrders()">
+                Мои заказы
+            </button>
+        </p>
+
+    `;
+
+    if(!m.open) m.showModal();
+}
+
+function checkout(e){
+
+    e.preventDefault();
+
+    if(!total()) return;
+
+    let orders = load('hgOrders',[]);
+
+    let o = {
+
+        id:'HG-'+Date.now(),
+
+        nick:$('nick').value,
+
+        total:total(),
+
+        items:Object.entries(cart).map(([i,n])=>({
+
+            id:products[i][4],
+
+            count:products[i][5]*n,
+
+            name:products[i][0]
+
+        }))
+    };
+
+    orders.push(o);
+
+    save('hgOrders',orders);
+
+    cart = {};
+
+    save('hgCart',{});
+
+    render();
+
+    historyOrders();
+}
+
+function historyOrders(){
+
+    let orders = load('hgOrders',[]);
+
+    let m = $('modal');
+
+    m.innerHTML = `
+
+        <h2>Мои тестовые заказы</h2>
+
+        ${orders.map(o=>`
+
+            <div class="line">
+
+                <div>
+                    <b>${o.id}</b>
+                    <br>
+                    ${o.items.map(i=>i.name).join(', ')}
+                    <br>
+                    Локальный черновик
+                </div>
+
+                ${money(o.total)}
+
+            </div>
+
+        `).join('')}
+
+        <p>
+            Заказы пока не отправляются в Minecraft.
+            Оплата не списывается.
+        </p>
+
+        <button onclick="showCart()">Назад</button>
+
+        <button onclick="document.getElementById('modal').close()">
+            Закрыть
+        </button>
+
+    `;
+
+    if(!m.open) m.showModal();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
